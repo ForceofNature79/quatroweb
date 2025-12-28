@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quatro Management - Enterprise Software Solutions</title>
+    <meta name="description" content="Quatro Management provides business software development and management systems support for corporate clients across real estate, pharmaceutical, and retail sectors.">
+    <meta name="keywords" content="business software, management systems, enterprise solutions, real estate software, pharmaceutical platforms, inventory systems">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="#">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --primary-dark-blue: #003d82;
+            --primary-light-blue: #e8f2ff;
+            --primary-grey: #4a5568;
+            --light-grey: #f9fafb;
+            --medium-grey: #f1f5f9;
+            --dark-grey: #2d3748;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-grey);
+            overflow-x: hidden;
+            background-color: var(--light-grey);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .logo span {
+            color: var(--primary-dark-blue);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-grey);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        /* Page Container */
+        .page-container {
+            min-height: 100vh;
+            padding-top: 80px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: none;
+        }
+        
+        .page-container.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        
+        /* Enhanced Hero Section */
+        .hero {
+            padding: 180px 0 150px;
+            background-color: var(--light-grey);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .animated-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.08) 0%, rgba(0, 86, 179, 0.02) 100%);
+            animation: float 8s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .animated-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(0, 86, 179, 0.05), transparent);
+            animation: slide 12s linear infinite;
+            opacity: 0;
+        }
+        
+        .animated-square {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.6) 0%, rgba(241, 245, 249, 0.2) 100%);
+            animation: rotate 15s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0); 
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            50% { 
+                transform: translateY(-100px) translateX(50px); 
+                opacity: 0.8;
+            }
+            90% { opacity: 0.8; }
+        }
+        
+        @keyframes slide {
+            0% { 
+                transform: translateX(-100%); 
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { 
+                transform: translateX(100vw); 
+                opacity: 0;
+            }
+        }
+        
+        @keyframes rotate {
+            0% { 
+                transform: rotate(0deg) scale(0.8); 
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { 
+                transform: rotate(360deg) scale(0.8); 
+                opacity: 0;
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--primary-dark-blue);
+            letter-spacing: -0.5px;
+        }
+        
+        .hero h1 .hero-highlight {
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero h1 .hero-highlight:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(0, 86, 179, 0.08);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+            border-radius: 4px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-grey);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: -0.2px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.25);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.15);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 12px 30px;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        /* Contact Popup Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .contact-modal {
+            background-color: var(--white);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .modal-overlay.active .contact-modal {
+            transform: translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-grey);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--primary-blue);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 10px;
+        }
+        
+        .modal-header p {
+            color: var(--primary-grey);
+        }
+        
+        .contact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--medium-grey);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark-grey);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .contact-option:hover {
+            background-color: var(--primary-light-blue);
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark-blue);
+        }
+        
+        .contact-details p {
+            color: var(--primary-grey);
+        }
+        
+        /* Highlights Section */
+        .highlights {
+            padding: 120px 0 100px;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-title p {
+            color: var(--primary-grey);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .highlight-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid var(--medium-grey);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark-blue));
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .highlight-icon {
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .highlight-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark-grey);
+        }
+        
+        .highlight-card p {
+            color: var(--primary-grey);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .highlight-image {
+            height: 180px;
+            background-color: var(--medium-grey);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .highlight-image i {
+            font-size: 5rem;
+            color: rgba(0, 86, 179, 0.1);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.7), rgba(0, 86, 179, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .highlight-card:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .image-overlay span {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 100px 0;
+            background-color: var(--light-grey);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+            color: var(--primary-grey);
+            font-weight: 600;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            padding: 50px 40px;
+            background: var(--light-grey);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+            animation: fadeIn 1s ease;
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--dark-grey);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .author-info h4 {
+            font-size: 1.2rem;
+            color: var(--primary-dark-blue);
+        }
+        
+        .author-info p {
+            color: var(--primary-grey);
+        }
+        
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--medium-grey);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .testimonial-dot.active {
+            background-color: var(--primary-blue);
+            transform: scale(1.2);
+        }
+        
+        /* About Page */
+        .about-hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            color: var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-content {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--primary-grey);
+            line-height: 1.8;
+        }
+        
+        .company-stats {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .company-stat {
+            text-align: center;
+        }
+        
+        .company-stat h3 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .company-stat p {
+            color: var(--primary-grey);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .founder-card {
+            background: var(--light-grey);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .founder-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--primary-light-blue);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-blue);
+        }
+        
+        .founder-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark-blue);
+        }
+        
+        .founder-card p {
+            color: var(--primary-grey);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .founder-exp {
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .founder-exp p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--dark-grey);
+        }
+        
+        .values-section {
+            padding: 100px 0;
+            background-color: var(--light-grey);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary-light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark-blue);
+        }
+        
+        .value-card p {
+            color: var(--primary-grey);
+            line-height: 1.7;
+        }
+        
+        /* Services Page */
+        .services-hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80') no-repeat center center/cover;
+            color: var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .services-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .service-category {
+            margin-bottom: 80px;
+        }
+        
+        .service-category h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+            display: inline-block;
+        }
+        
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: var(--light-grey);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-card h3 i {
+            font-size: 1.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--medium-grey);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-grey);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li i {
+            color: var(--primary-blue);
+            font-size: 0.8rem;
+        }
+        
+        /* Policies Page */
+        .policies-hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            color: var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .policies-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .policies-content {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .policy-section {
+            margin-bottom: 60px;
+        }
+        
+        .policy-section h2 {
+            font-size: 2rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        
+        .policy-card {
+            background: var(--light-grey);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .policy-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .policy-card h3 i {
+            font-size: 1.2rem;
+        }
+        
+        .download-section {
+            background: var(--light-grey);
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 50px;
+            text-align: center;
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .download-section h3 {
+            font-size: 1.8rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 20px;
+        }
+        
+        .download-btns {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.2);
+        }
+        
+        /* Portfolio Page */
+        .portfolio-hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80') no-repeat center center/cover;
+            color: var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .portfolio-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .filter-btn {
+            background: var(--light-grey);
+            border: 1px solid var(--medium-grey);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--primary-grey);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            background: var(--light-grey);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .portfolio-img {
+            height: 200px;
+            background: var(--medium-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-blue);
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark-blue);
+        }
+        
+        .portfolio-content p {
+            color: var(--primary-grey);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .timeline-section {
+            padding: 100px 0;
+            background-color: var(--light-grey);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--primary-blue);
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+            margin-right: auto;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+        }
+        
+        .timeline-content {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .timeline-content:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            transform: rotate(45deg);
+            border-left: 1px solid var(--medium-grey);
+            border-bottom: 1px solid var(--medium-grey);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content:before {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content:before {
+            left: -10px;
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 0;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -70px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -70px;
+        }
+        
+        /* Contact Page */
+        .contact-hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') no-repeat center center/cover;
+            color: var(--primary-dark-blue);
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h2 {
+            font-size: 2rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 30px;
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .contact-detail h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark-grey);
+        }
+        
+        .contact-form {
+            background: var(--light-grey);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-grey);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--medium-grey);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .map-section {
+            padding: 0 0 100px;
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-grey);
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            background: var(--medium-grey);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-grey);
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+        
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .login-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 86, 179, 0.05);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .login-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .login-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            right: -50px;
+            animation-delay: 2s;
+        }
+        
+        .login-shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 40%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+        
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .login-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .login-logo i {
+            font-size: 2.8rem;
+        }
+        
+        .login-card h1 {
+            font-size: 2rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 10px;
+        }
+        
+        .login-card p {
+            color: var(--primary-grey);
+            margin-bottom: 40px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-grey);
+        }
+        
+        .login-form .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--medium-grey);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .login-form .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.2);
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.25);
+        }
+        
+        .login-footer {
+            margin-top: 30px;
+            color: var(--primary-grey);
+        }
+        
+        .login-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-grey);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            left: 0;
+            bottom: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+        
+        .contact-info-footer {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info-footer i {
+            margin-right: 15px;
+            color: var(--primary-blue);
+            width: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1, .about-hero h1, .services-hero h1, 
+            .policies-hero h1, .portfolio-hero h1, .contact-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-year,
+            .timeline-item:nth-child(even) .timeline-year {
+                left: -70px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content:before,
+            .timeline-item:nth-child(even) .timeline-content:before {
+                left: -10px;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                visibility: hidden;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero, .about-hero, .services-hero, 
+            .policies-hero, .portfolio-hero, .contact-hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1, .about-hero h1, .services-hero h1, 
+            .policies-hero h1, .portfolio-hero h1, .contact-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .highlight-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1, .about-hero h1, .services-hero h1, 
+            .policies-hero h1, .portfolio-hero h1, .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .highlight-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .login-card {
+                padding: 40px 25px;
+            }
+            
+            .company-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo" id="homeLink">
+                <i class="fas fa-cube"></i>Quatro<span>Management</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a class="nav-link active" data-page="home">Home</a></li>
+                    <li><a class="nav-link" data-page="about">About</a></li>
+                    <li><a class="nav-link" data-page="services">Services</a></li>
+                    <li><a class="nav-link" data-page="portfolio">Portfolio</a></li>
+                    <li><a class="nav-link" data-page="policies">Policies</a></li>
+                    <li><a class="nav-link" data-page="contact">Contact</a></li>
+                    <!-- Login button removed from homepage as requested -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Popup Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="contact-modal">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h2>Contact Us</h2>
+                <p>Choose your preferred method to get in touch</p>
+            </div>
+            
+            <div class="contact-options">
+                <a href="https://wa.me/254757602488" target="_blank" class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>+254 757 602 488</p>
+                    </div>
+                </a>
+                
+                <a href="mailto:info@quatromgt.co.ke" class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>info@quatromgt.co.ke</p>
+                    </div>
+                </a>
+                
+                <a href="tel:+254757602488" class="contact-option">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Phone Call</h3>
+                        <p>+254 757 602 488</p>
+                    </div>
+                </a>
+            </div>
+            
+            <p style="text-align: center; color: var(--primary-grey); font-size: 0.9rem;">
+                <i class="fas fa-clock" style="margin-right: 5px;"></i>
+                Available 24/7 for your inquiries
+            </p>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page-container active">
+        <!-- Enhanced Hero Section -->
+        <section class="hero">
+            <div class="hero-bg-animation" id="heroAnimation"></div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-aos="fade-up" data-aos-delay="100">
+                        <span class="hero-highlight">Solutions</span> that lead,<br>
+                        <span class="hero-highlight">Systems</span> that dominate
+                    </h1>
+                    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+                        Quatro Management provides cutting-edge business software development and management systems support for corporate clients, high net worth individuals, and enterprises across multiple sectors.
+                    </p>
+                    <div class="hero-btns" data-aos="fade-up" data-aos-delay="500">
+                        <button class="btn btn-primary" id="contactPopupBtn">Contact Us</button>
+                        <a class="btn btn-secondary nav-link" data-page="services">Our Solutions</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Highlights Section -->
+        <section class="highlights">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Our Core Systems</h2>
+                    <p>Specialized management platforms designed for modern enterprises</p>
+                </div>
+                
+                <div class="highlight-cards">
+                    <div class="highlight-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="highlight-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="highlight-image">
+                            <i class="fas fa-building"></i>
+                            <div class="image-overlay">
+                                <span>Property Dashboard</span>
+                            </div>
+                        </div>
+                        <h3>Real Estate Management</h3>
+                        <p>Comprehensive property management system with automated rental processing, tenant screening, digital payments, and real-time portfolio analytics. Streamline operations and maximize property ROI.</p>
+                        <a class="btn btn-outline nav-link" data-page="services" style="margin-top: 10px;">Explore Features</a>
+                    </div>
+                    
+                    <div class="highlight-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="highlight-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="highlight-image">
+                            <i class="fas fa-stethoscope"></i>
+                            <div class="image-overlay">
+                                <span>Telemedicine Interface</span>
+                            </div>
+                        </div>
+                        <h3>Pharmaceutical Platforms</h3>
+                        <p>Integrated healthcare ecosystem connecting patients, doctors, and pharmacies. Features include telemedicine consultations, electronic prescriptions, pharmacy integration, and patient management.</p>
+                        <a class="btn btn-outline nav-link" data-page="services" style="margin-top: 10px;">Explore Features</a>
+                    </div>
+                    
+                    <div class="highlight-card" data-aos="fade-up" data-aos-delay="600">
+                        <div class="highlight-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="highlight-image">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div class="image-overlay">
+                                <span>Inventory Dashboard</span>
+                            </div>
+                        </div>
+                        <h3>Retail Inventory Systems</h3>
+                        <p>End-to-end inventory management with POS integration, supplier management, automated reordering, and advanced analytics. Optimize stock levels and improve sales performance.</p>
+                        <a class="btn btn-outline nav-link" data-page="services" style="margin-top: 10px;">Explore Features</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section with Updated Numbers -->
+        <section class="stats">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Our Impact in Numbers</h2>
+                    <p>Delivering value through technology and expertise</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-number" data-count="45">0</div>
+                        <div class="stat-text">Clients Served</div>
+                    </div>
+                    
+                    <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-number" data-count="26">0</div>
+                        <div class="stat-text">Systems Deployed</div>
+                    </div>
+                    
+                    <div class="stat-box" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-number" data-count="4">0</div>
+                        <div class="stat-text">Years Experience</div>
+                    </div>
+                    
+                    <div class="stat-box" data-aos="fade-up" data-aos-delay="500">
+                        <div class="stat-number" data-count="9">0</div>
+                        <div class="stat-text">Team Experts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>What Our Clients Say</h2>
+                    <p>Trusted by leading organizations across industries</p>
+                </div>
+                
+                <div class="testimonial-slider" data-aos="fade-up">
+                    <div class="testimonial-slide active" id="slide1">
+                        <div class="testimonial-text">
+                            "Quatro's real estate management system revolutionized our property portfolio management. The automation features saved us over 40 hours per month in administrative work."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>CEO, Prime Properties Ltd.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide" id="slide2">
+                        <div class="testimonial-text">
+                            "The pharmaceutical platform implementation was seamless. Our patient consultations increased by 65% in the first quarter post-deployment."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Dr. Michael Chen</h4>
+                                <p>Medical Director, HealthFirst Clinics</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide" id="slide3">
+                        <div class="testimonial-text">
+                            "Inventory management used to be our biggest challenge. With Quatro's retail system, we reduced stock discrepancies by 92% and improved reporting efficiency."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Robert Williams</h4>
+                                <p>Operations Director, Urban Retail Chain</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-controls">
+                        <div class="testimonial-dot active" data-slide="0"></div>
+                        <div class="testimonial-dot" data-slide="1"></div>
+                        <div class="testimonial-dot" data-slide="2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page-container">
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div class="container">
+                <h1 data-aos="fade-up">About Quatro Management</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Leading business software development with 4 years of enterprise expertise</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about-content">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text" data-aos="fade-right">
+                        <h2>Who We Are</h2>
+                        <p>Quatro is a premier business software development and management systems support company specializing in enterprise solutions for corporate clients, high net worth individuals, private client management, real estate firms, pharmaceutical platforms, and retailers.</p>
+                        <p>With 4 years of industry experience, we've established ourselves as leaders in enterprise systems architecture, automation, integrations, and digital transformation.</p>
+                        <p>Our team of experts combines deep technical knowledge with business strategy expertise to deliver systems that not only meet operational needs but also drive competitive advantage and growth for our clients.</p>
+                        
+                        <div class="company-stats">
+                            <div class="company-stat">
+                                <h3>4+</h3>
+                                <p>Years Operation</p>
+                            </div>
+                            <div class="company-stat">
+                                <h3>45+</h3>
+                                <p>Clients Served</p>
+                            </div>
+                            <div class="company-stat">
+                                <h3>26+</h3>
+                                <p>Systems Deployed</p>
+                            </div>
+                        </div>
+                        
+                        <a class="btn btn-primary" id="contactPopupBtn2" style="margin-top: 20px;">Get In Touch</a>
+                    </div>
+                    
+                    <div class="founder-card" data-aos="fade-left">
+                        <div class="founder-img">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Ronald Juma</h3>
+                        <p>Founder & CEO</p>
+                        <p>With 6 years of experience in finance and technology, Ronald brings expertise in business strategy and software development. His vision for Quatro is to bridge the gap between complex business needs and intuitive technological solutions.</p>
+                        
+                        <div class="founder-exp">
+                            <p><strong>6+ years</strong> experience in finance, technology, and business strategy</p>
+                        </div>
+                        
+                        <div class="social-icons" style="justify-content: center; margin-top: 20px;">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Updated Values Section -->
+        <section class="values-section">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Our Values</h2>
+                    <p>The principles that guide everything we do</p>
+                </div>
+                
+                <div class="values-grid">
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="value-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h3>Excellence in Execution</h3>
+                        <p>We are committed to delivering superior quality in every project, ensuring precision, attention to detail, and exceptional results that exceed client expectations.</p>
+                    </div>
+                    
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>We continuously explore cutting-edge technologies and creative approaches to develop solutions that drive progress and create competitive advantages for our clients.</p>
+                    </div>
+                    
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Sustainability</h3>
+                        <p>We build systems designed for longevity, scalability, and minimal environmental impact, ensuring our solutions support long-term business growth and ecological responsibility.</p>
+                    </div>
+                    
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Integrity</h3>
+                        <p>We operate with honesty, transparency, and ethical standards in all our dealings, building trust through reliable partnerships and accountable business practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services-page" class="page-container">
+        <!-- Services Hero -->
+        <section class="services-hero">
+            <div class="container">
+                <h1 data-aos="fade-up">Our Services & Systems</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Comprehensive management solutions for modern enterprises</p>
+            </div>
+        </section>
+
+        <!-- Services Content -->
+        <section class="services-section">
+            <div class="container">
+                <!-- Real Estate System -->
+                <div class="service-category" id="realestate" data-aos="fade-up">
+                    <h2>Real Estate & Property Management System</h2>
+                    <p>A complete platform for real estate professionals, property managers, landlords, and tenants with end-to-end automation.</p>
+                    
+                    <div class="service-features">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-home"></i> Property Management</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Complete property portfolio management</li>
+                                <li><i class="fas fa-check"></i> Maintenance request tracking</li>
+                                <li><i class="fas fa-check"></i> Document storage and management</li>
+                                <li><i class="fas fa-check"></i> Automated compliance tracking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Rental Management</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Tenant screening and onboarding</li>
+                                <li><i class="fas fa-check"></i> Lease agreement management</li>
+                                <li><i class="fas fa-check"></i> Automatic rent collection</li>
+                                <li><i class="fas fa-check"></i> Rental payment tracking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-search"></i> House Searching Platform</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Public-facing property listings</li>
+                                <li><i class="fas fa-check"></i> Advanced search and filters</li>
+                                <li><i class="fas fa-check"></i> Virtual property tours</li>
+                                <li><i class="fas fa-check"></i> Automatic viewing scheduling</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-chart-bar"></i> Analytics & Reporting</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Financial performance dashboards</li>
+                                <li><i class="fas fa-check"></i> Occupancy rate analytics</li>
+                                <li><i class="fas fa-check"></i> Maintenance cost tracking</li>
+                                <li><i class="fas fa-check"></i> Custom report generation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pharmaceutical System -->
+                <div class="service-category" id="pharma" data-aos="fade-up">
+                    <h2>Pharmaceutical & Telemedicine Platform</h2>
+                    <p>Integrated healthcare solutions connecting patients, doctors, pharmacies, and hospitals in a seamless digital ecosystem.</p>
+                    
+                    <div class="service-features">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-video"></i> Telemedicine Services</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Online doctor consultations</li>
+                                <li><i class="fas fa-check"></i> Zoom/Google Meet integration</li>
+                                <li><i class="fas fa-check"></i> Appointment scheduling</li>
+                                <li><i class="fas fa-check"></i> Prescription management</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-user-md"></i> Doctor Dashboard</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Patient records management</li>
+                                <li><i class="fas fa-check"></i> Electronic prescriptions</li>
+                                <li><i class="fas fa-check"></i> Consultation history</li>
+                                <li><i class="fas fa-check"></i> Billing and invoicing</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-clinic-medical"></i> Pharmacy Integration</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> External pharmacy partnerships</li>
+                                <li><i class="fas fa-check"></i> Medication inventory tracking</li>
+                                <li><i class="fas fa-check"></i> Prescription fulfillment</li>
+                                <li><i class="fas fa-check"></i> Delivery coordination</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-hospital"></i> Hospital Partnerships</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Referral management</li>
+                                <li><i class="fas fa-check"></i> Shared patient records</li>
+                                <li><i class="fas fa-check"></i> Billing integration</li>
+                                <li><i class="fas fa-check"></i> Emergency consultation routing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Retail System -->
+                <div class="service-category" id="retail" data-aos="fade-up">
+                    <h2>Retail & Wholesale Inventory System</h2>
+                    <p>Comprehensive inventory and point-of-sale solutions for retailers and wholesalers of all sizes.</p>
+                    
+                    <div class="service-features">
+                        <div class="feature-card">
+                            <h3><i class="fas fa-boxes"></i> Inventory Management</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Real-time stock tracking</li>
+                                <li><i class="fas fa-check"></i> Automated reordering</li>
+                                <li><i class="fas fa-check"></i> Barcode/RFID integration</li>
+                                <li><i class="fas fa-check"></i> Multi-location inventory</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-cash-register"></i> POS Integration</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Sales transaction processing</li>
+                                <li><i class="fas fa-check"></i> Multiple payment methods</li>
+                                <li><i class="fas fa-check"></i> Receipt generation</li>
+                                <li><i class="fas fa-check"></i> Customer management</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-truck"></i> Supply Chain Management</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Supplier management</li>
+                                <li><i class="fas fa-check"></i> Purchase order automation</li>
+                                <li><i class="fas fa-check"></i> GRN (Goods Received Note) creation</li>
+                                <li><i class="fas fa-check"></i> Distribution tracking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <h3><i class="fas fa-chart-pie"></i> Business Analytics</h3>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check"></i> Sales performance dashboards</li>
+                                <li><i class="fas fa-check"></i> Inventory turnover analysis</li>
+                                <li><i class="fas fa-check"></i> Customer behavior insights</li>
+                                <li><i class="fas fa-check"></i> Profit margin tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Portfolio Page -->
+    <section id="portfolio-page" class="page-container">
+        <!-- Portfolio Hero -->
+        <section class="portfolio-hero">
+            <div class="container">
+                <h1 data-aos="fade-up">Our Portfolio</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Showcasing successful system implementations across industries</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio-section">
+            <div class="container">
+                <div class="portfolio-filter" data-aos="fade-up">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="real-estate">Real Estate</button>
+                    <button class="filter-btn" data-filter="pharmaceutical">Pharmaceutical</button>
+                    <button class="filter-btn" data-filter="retail">Retail</button>
+                    <button class="filter-btn" data-filter="ongoing">Ongoing</button>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-category="real-estate" data-aos="fade-up">
+                        <div class="portfolio-img">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Prime Properties Management System</h3>
+                            <p>A comprehensive property management platform for a leading real estate firm with 500+ properties under management.</p>
+                            <a class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="pharmaceutical" data-aos="fade-up" data-aos-delay="100">
+                        <div class="portfolio-img">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>HealthFirst Telemedicine Platform</h3>
+                            <p>Integrated healthcare platform serving 50+ clinics with telemedicine, pharmacy, and patient management features.</p>
+                            <a class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="retail" data-aos="fade-up" data-aos-delay="200">
+                        <div class="portfolio-img">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Urban Retail Inventory System</h3>
+                            <p>End-to-end inventory and POS system for a retail chain with 25+ locations and 10,000+ SKUs.</p>
+                            <a class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="ongoing" data-aos="fade-up" data-aos-delay="300">
+                        <div class="portfolio-img">
+                            <i class="fas fa-hotel"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Luxury Hotel Management System</h3>
+                            <p>Currently developing a comprehensive hotel management platform for a luxury hotel group with properties across East Africa.</p>
+                            <a class="btn btn-outline">View Progress</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="pharmaceutical" data-aos="fade-up" data-aos-delay="400">
+                        <div class="portfolio-img">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>County Hospital Management System</h3>
+                            <p>Large-scale hospital management system for a county government, serving 5 major hospitals and 50+ clinics.</p>
+                            <a class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item" data-category="real-estate" data-aos="fade-up" data-aos-delay="500">
+                        <div class="portfolio-img">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Rental Marketplace Platform</h3>
+                            <p>Public-facing rental marketplace with automatic scheduling, digital payments, and tenant screening features.</p>
+                            <a class="btn btn-outline">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Project Timeline</h2>
+                    <p>Our journey of successful implementations</p>
+                </div>
+                
+                <div class="timeline" data-aos="fade-up">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h3>Urban Retail System Launch</h3>
+                            <p>Completed deployment of comprehensive inventory system for Urban Retail Chain across all 25 locations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h3>HealthFirst Platform Expansion</h3>
+                            <p>Expanded telemedicine platform to include pharmacy integration and hospital partnership features.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-content">
+                            <h3>Prime Properties System v2.0</h3>
+                            <p>Major upgrade to property management system with AI-powered analytics and automation features.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content">
+                            <h3>Company Foundation</h3>
+                            <p>Quatro Management was founded with a vision to transform business operations through custom software solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Policies Page -->
+    <section id="policies-page" class="page-container">
+        <!-- Policies Hero -->
+        <section class="policies-hero">
+            <div class="container">
+                <h1 data-aos="fade-up">Company Policies</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Our standards, values, and operational guidelines</p>
+            </div>
+        </section>
+
+        <!-- Policies Content -->
+        <section class="policies-content">
+            <div class="container">
+                <div class="policy-section" data-aos="fade-up">
+                    <h2>Induction Package</h2>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-user-plus"></i> New Employee Onboarding</h3>
+                        <p>Our comprehensive onboarding process ensures new team members are fully integrated into Quatro's culture and equipped with the tools they need to succeed.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Two-week orientation program</li>
+                            <li><i class="fas fa-check"></i> Mentorship pairing with experienced team member</li>
+                            <li><i class="fas fa-check"></i> Technical training on our development frameworks</li>
+                            <li><i class="fas fa-check"></i> Client engagement protocols and best practices</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-graduation-cap"></i> Continuous Learning</h3>
+                        <p>We invest in our team's professional development through ongoing training and certification opportunities.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Annual training budget for each employee</li>
+                            <li><i class="fas fa-check"></i> Monthly technical workshops</li>
+                            <li><i class="fas fa-check"></i> Certification reimbursement program</li>
+                            <li><i class="fas fa-check"></i> Conference and event attendance support</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="policy-section" data-aos="fade-up" data-aos-delay="100">
+                    <h2>Key Company Policies</h2>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-shield-alt"></i> Data Security & Confidentiality</h3>
+                        <p>Protecting client data is our highest priority. All team members adhere to strict security protocols.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Mandatory security training for all employees</li>
+                            <li><i class="fas fa-check"></i> Client data encryption at rest and in transit</li>
+                            <li><i class="fas fa-check"></i> Regular security audits and penetration testing</li>
+                            <li><i class="fas fa-check"></i> Strict access controls and authentication protocols</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-handshake"></i> Client Engagement Protocol</h3>
+                        <p>Our standardized approach to client interactions ensures consistency and excellence in service delivery.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Structured project kickoff process</li>
+                            <li><i class="fas fa-check"></i> Regular progress reporting and client updates</li>
+                            <li><i class="fas fa-check"></i> Escalation procedures for issue resolution</li>
+                            <li><i class="fas fa-check"></i> Post-implementation support and maintenance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-code"></i> Development Standards</h3>
+                        <p>We maintain rigorous coding and development standards to ensure quality and maintainability.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Code review requirements for all changes</li>
+                            <li><i class="fas fa-check"></i> Comprehensive testing protocols</li>
+                            <li><i class="fas fa-check"></i> Documentation standards for all projects</li>
+                            <li><i class="fas fa-check"></i> Version control and deployment procedures</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="policy-section" data-aos="fade-up" data-aos-delay="200">
+                    <h2>Values & Culture</h2>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-heart"></i> Our Core Values</h3>
+                        <p>These principles guide our decisions, actions, and interactions with clients and each other.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> <strong>Excellence in Execution:</strong> We deliver superior quality in every project</li>
+                            <li><i class="fas fa-check"></i> <strong>Innovation:</strong> We continuously explore cutting-edge technologies</li>
+                            <li><i class="fas fa-check"></i> <strong>Sustainability:</strong> We build systems designed for longevity and scalability</li>
+                            <li><i class="fas fa-check"></i> <strong>Integrity:</strong> We operate with honesty and transparency in all dealings</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-card">
+                        <h3><i class="fas fa-users"></i> Workplace Culture</h3>
+                        <p>We foster an environment where team members can thrive both professionally and personally.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Flexible work arrangements</li>
+                            <li><i class="fas fa-check"></i> Regular team-building activities</li>
+                            <li><i class="fas fa-check"></i> Open communication channels</li>
+                            <li><i class="fas fa-check"></i> Recognition and reward programs</li>
+                            <li><i class="fas fa-check"></i> Health and wellness initiatives</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="download-section" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Policy Documents</h3>
+                    <p>Download our complete policy documents for detailed information</p>
+                    
+                    <div class="download-btns">
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Employee Handbook
+                        </a>
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Security Policy
+                        </a>
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Code of Conduct
+                        </a>
+                        <a href="#" class="download-btn">
+                            <i class="fas fa-download"></i> Development Standards
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact-page" class="page-container">
+        <!-- Contact Hero -->
+        <section class="contact-hero">
+            <div class="container">
+                <h1 data-aos="fade-up">Contact Us</h1>
+                <p data-aos="fade-up" data-aos-delay="200">Get in touch with our team to discuss your business needs</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-info" data-aos="fade-right">
+                        <h2>Get In Touch</h2>
+                        <p>Reach out to us for inquiries about our services, partnerships, or any other questions you may have.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h3>Office Location</h3>
+                                    <p>Nairobi, Kenya</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h3>Phone Number</h3>
+                                    <p><a href="tel:+254757602488">+254 757 602 488</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h3>Email Address</h3>
+                                    <p><a href="mailto:info@quatromgt.co.ke">info@quatromgt.co.ke</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fab fa-whatsapp"></i>
+                                <div>
+                                    <h3>WhatsApp</h3>
+                                    <p><a href="https://wa.me/254757602488">+254 757 602 488</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-detail">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h3>Business Hours</h3>
+                                    <p>24/7 Operation</p>
+                                    <p style="font-size: 0.9rem; color: var(--primary-grey);">Available round the clock for your inquiries</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form" data-aos="fade-left">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company">Company (Optional)</label>
+                                <input type="text" id="company" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select id="service" class="form-control">
+                                    <option value="">Select a service</option>
+                                    <option value="real-estate">Real Estate Management System</option>
+                                    <option value="pharmaceutical">Pharmaceutical Platform</option>
+                                    <option value="retail">Retail Inventory System</option>
+                                    <option value="custom">Custom Solution</option>
+                                    <option value="consultation">Consultation</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-container" data-aos="fade-up">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Nairobi Office</h3>
+                        <p>Our headquarters are located in Nairobi, Kenya</p>
+                        <a href="https://maps.google.com/?q=Nairobi,Kenya" target="_blank" class="btn btn-outline" style="margin-top: 20px;">Open in Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login-page" class="page-container">
+        <div class="login-page">
+            <div class="login-bg-shapes">
+                <div class="login-shape"></div>
+                <div class="login-shape"></div>
+                <div class="login-shape"></div>
+            </div>
+            
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-logo">
+                        <i class="fas fa-cube"></i>Quatro
+                    </div>
+                    
+                    <h1>Staff Portal</h1>
+                    <p>Access your dashboard and company resources</p>
+                    
+                    <form class="login-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" class="form-control" placeholder="employee@quatromgt.co.ke" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Sign In</button>
+                        
+                        <div class="login-footer">
+                            <p><a href="#">Forgot password?</a></p>
+                            <p>Not a staff member? <a class="nav-link" data-page="contact">Contact us</a> instead.</p>
+                            <p><a class="nav-link" data-page="home"><i class="fas fa-arrow-left"></i> Back to website</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Quatro Management</h3>
+                    <p>Leading business software development and management systems support company specializing in enterprise solutions for corporate clients across multiple sectors.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a class="nav-link" data-page="home">Home</a></li>
+                        <li><a class="nav-link" data-page="about">About Us</a></li>
+                        <li><a class="nav-link" data-page="services">Services</a></li>
+                        <li><a class="nav-link" data-page="portfolio">Portfolio</a></li>
+                        <li><a class="nav-link" data-page="policies">Company Policies</a></li>
+                        <li><a class="nav-link" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info-footer">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>Nairobi, Kenya</div>
+                    </div>
+                    <div class="contact-info-footer">
+                        <i class="fas fa-phone"></i>
+                        <div><a href="tel:+254757602488" style="color: #ccc;">+254 757 602 488</a></div>
+                    </div>
+                    <div class="contact-info-footer">
+                        <i class="fas fa-envelope"></i>
+                        <div><a href="mailto:info@quatromgt.co.ke" style="color: #ccc;">info@quatromgt.co.ke</a></div>
+                    </div>
+                    <div class="contact-info-footer">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><a href="https://wa.me/254757602488" style="color: #ccc;">WhatsApp: +254 757 602 488</a></div>
+                    </div>
+                    <div class="contact-info-footer">
+                        <i class="fas fa-clock"></i>
+                        <div>24/7 Operation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2026 Quatro. All rights reserved
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Create animated background elements for hero section
+        function createAnimatedBackground() {
+            const container = document.getElementById('heroAnimation');
+            if (!container) return;
+            
+            // Clear existing animations
+            container.innerHTML = '';
+            
+            // Create circles
+            for (let i = 0; i < 8; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'animated-circle';
+                
+                // Random properties
+                const size = Math.random() * 100 + 50;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 5 + 8;
+                
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                circle.style.left = `${left}%`;
+                circle.style.top = `${top}%`;
+                circle.style.animationDelay = `${delay}s`;
+                circle.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(circle);
+            }
+            
+            // Create lines
+            for (let i = 0; i < 4; i++) {
+                const line = document.createElement('div');
+                line.className = 'animated-line';
+                
+                // Random properties
+                const width = Math.random() * 300 + 100;
+                const height = Math.random() * 3 + 1;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 5 + 12;
+                
+                line.style.width = `${width}px`;
+                line.style.height = `${height}px`;
+                line.style.top = `${top}%`;
+                line.style.animationDelay = `${delay}s`;
+                line.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(line);
+            }
+            
+            // Create squares
+            for (let i = 0; i < 5; i++) {
+                const square = document.createElement('div');
+                square.className = 'animated-square';
+                
+                // Random properties
+                const size = Math.random() * 80 + 40;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 15;
+                
+                square.style.width = `${size}px`;
+                square.style.height = `${size}px`;
+                square.style.left = `${left}%`;
+                square.style.top = `${top}%`;
+                square.style.animationDelay = `${delay}s`;
+                square.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(square);
+            }
+        }
+        
+        // Page Navigation System
+        const pages = {
+            home: document.getElementById('home-page'),
+            about: document.getElementById('about-page'),
+            services: document.getElementById('services-page'),
+            portfolio: document.getElementById('portfolio-page'),
+            policies: document.getElementById('policies-page'),
+            contact: document.getElementById('contact-page'),
+            login: document.getElementById('login-page')
+        };
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        const logoLink = document.getElementById('homeLink');
+        
+        // Function to switch between pages
+        function showPage(pageId) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            if (pages[pageId]) {
+                pages[pageId].classList.add('active');
+                
+                // Recreate animations for home page
+                if (pageId === 'home') {
+                    setTimeout(createAnimatedBackground, 100);
+                }
+            }
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            mainNav.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update URL hash for bookmarking
+            window.location.hash = pageId;
+        }
+        
+        // Handle navigation link clicks
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+        // Handle logo click
+        logoLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+        
+        // Check URL hash on page load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && pages[hash]) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+            
+            // Create initial animations
+            createAnimatedBackground();
+        });
+        
+        // Contact Modal Functionality
+        const contactModal = document.getElementById('contactModal');
+        const contactPopupBtn = document.getElementById('contactPopupBtn');
+        const contactPopupBtn2 = document.getElementById('contactPopupBtn2');
+        const modalClose = document.getElementById('modalClose');
+        
+        // Open modal
+        function openContactModal() {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        // Close modal
+        function closeContactModal() {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = ''; // Re-enable scrolling
+        }
+        
+        // Event listeners for modal
+        if (contactPopupBtn) {
+            contactPopupBtn.addEventListener('click', openContactModal);
+        }
+        
+        if (contactPopupBtn2) {
+            contactPopupBtn2.addEventListener('click', openContactModal);
+        }
+        
+        if (modalClose) {
+            modalClose.addEventListener('click', closeContactModal);
+        }
+        
+        // Close modal when clicking outside
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                closeContactModal();
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        if (mobileMenuBtn && mainNav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+        }
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mainNav) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Animated Counters
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000; // 2 seconds
+            const step = target / (duration / 16); // 60fps
+            
+            let current = 0;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // Initialize counters when they come into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.classList.contains('animated')) {
+                        statNumber.classList.add('animated');
+                        animateCounter(statNumber);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all stat boxes
+        document.querySelectorAll('.stat-box').forEach(box => {
+            observer.observe(box);
+        });
+        
+        // Testimonial Slider
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            // Hide all slides
+            testimonialSlides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove active class from all dots
+            testimonialDots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show selected slide and activate corresponding dot
+            testimonialSlides[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        // Add click event to dots
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Auto-advance slides every 5 seconds
+        let slideInterval = setInterval(() => {
+            if (pages['home'].classList.contains('active')) {
+                currentSlide = (currentSlide + 1) % testimonialSlides.length;
+                showSlide(currentSlide);
+            }
+        }, 5000);
+        
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Get filter value
+                const filterValue = btn.getAttribute('data-filter');
+                
+                // Filter items
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Form Handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (name && email && message) {
+                // In a real implementation, you would send this data to a server
+                // For this demo, we'll just show an alert
+                alert(`Thank you ${name}! Your message has been received. We'll contact you at ${email} shortly.`);
+                
+                // Reset form
+                this.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real implementation, this would authenticate with a backend
+            // For this demo, we'll just show an alert
+            alert('Login functionality would connect to a backend system. For this demo, you would now be redirected to the staff dashboard.');
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            } else {
+                header.style.padding = '';
+                header.style.boxShadow = '';
+            }
+        });
+        
+        // GSAP animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Animate hero text on home page
+        gsap.from('.hero h1', {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out"
+        });
+        
+        // Animate cards on scroll
+        gsap.utils.toArray('.highlight-card, .value-card, .feature-card, .portfolio-item').forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
